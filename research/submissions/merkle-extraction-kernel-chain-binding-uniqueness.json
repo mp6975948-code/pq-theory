@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact cache-chain binding uniqueness and dual-opening defect extraction in ExtractionKernel",
+  "claim": "Proves on MerkleTreeExtractability (VCVio.CryptoFoundations.MerkleTree.ExtractionKernel) for arbitrary full binary skeletons and arbitrary non-injective address maps: (1) under any injective cache (not CacheHasCollision cache), two ChainInCache openings to the same root at the same leaf index must agree identically on both leaf value and full authentication proof vector; and (2) whenever two sequential verifyOpening runs at the same index and root accept distinct openings (leaf1 != leaf2 or proof1 != proof2) across monotone caches cache1 <= cache2, the final cache necessarily exhibits CacheHasCollision cache2.",
+  "novelty": "Establishes full binding uniqueness and sequential verifyOpening soundness directly on ExtractionKernel.ChainInCache and verifyOpening with zero custom definitions in the public theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/ExtractionKernel.lean",
+      "relationship": "Defines NodeQueryModel, ChainInCache, and verifyOpening; proves disagreement reduction, not binding uniqueness of dual accepted openings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs targeting ExtractionKernel."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "CDHZ25 Merkle extraction kernel framework."
+    }
+  ],
+  "research_direction": "Summit T1: Deterministic binding soundness of cached Merkle opening verification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/ExtractionKernel.lean",
+        "title": "VCVio MerkleTree/ExtractionKernel.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines ChainInCache, verifyOpening, and chainInCache_of_mem_support_verifyOpening.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Inducts on SkeletonLeafIndex applying cache_lookup_eq_of_noCollision and NodeQueryModel.input_mkQuery at each internal step, then lifts via chainInCache_mono and chainInCache_of_mem_support_verifyOpening."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-extraction-kernel-chain-binding-uniqueness.json",
+    "reproduce": "open-agent check research/submissions/merkle-extraction-kernel-chain-binding-uniqueness.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtExtractionKernelSoundness.result for binding uniqueness and dual-opening soundness in ExtractionKernel."
+  },
+  "limitations": "Covers deterministic cached opening verification under monotone QueryCache extensions."
+}
